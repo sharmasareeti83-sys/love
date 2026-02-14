@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Valentine 💘</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(#ff9aa2, #ffb7c5);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Comic Sans MS', cursive;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    .box {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 0 25px rgba(0,0,0,0.2);
+        width: 320px;
+    }
+
+    h1 {
+        color: #ff2f68;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 18px;
+        margin: 10px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+    }
+
+    .yes {
+        background: #ff2f68;
+        color: white;
+    }
+
+    .no {
+        background: #ccc;
+    }
+
+    /* BIG HEART */
+    .heart {
+        position: relative;
+        width: 220px;
+        height: 200px;
+        background: red;
+        transform: rotate(-45deg);
+        animation: beat 1s infinite;
+        margin: auto;
+    }
+
+    .heart::before,
+    .heart::after {
+        content: "";
+        position: absolute;
+        width: 220px;
+        height: 200px;
+        background: red;
+        border-radius: 50%;
+    }
+
+    .heart::before {
+        top: -100px;
+        left: 0;
+    }
+
+    .heart::after {
+        left: 110px;
+        top: 0;
+    }
+
+    .heart-text {
+        position: absolute;
+        width: 100%;
+        top: 40%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(45deg);
+        color: white;
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    @keyframes beat {
+        0%,100% { transform: scale(1) rotate(-45deg); }
+        50% { transform: scale(1.15) rotate(-45deg); }
+    }
+</style>
+</head>
+<body>
+
+<!-- SCREEN 1 -->
+<div class="box" id="screen1">
+    <h1>I love you sooo much anii ❤️💐</h1>
+    <button class="yes" onclick="nextScreen()">Next ➡️</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="box" id="screen2" style="display:none;">
+    <h1>Will you be my Valentine? 🥺💘</h1>
+    <button class="yes" onclick="yesClicked()">Yes 💖</button>
+    <button class="no" onclick="noClicked()">No 🙄</button>
+</div>
+
+<!-- HEART SCREEN -->
+<div id="heartScreen" style="display:none;">
+    <div class="heart">
+        <div class="heart-text">
+            I love you sooo muchhh<br>my sweetie pie 💕
+        </div>
+    </div>
+</div>
+
+<script>
+function nextScreen() {
+    document.getElementById("screen1").style.display = "none";
+    document.getElementById("screen2").style.display = "block";
+}
+
+function yesClicked() {
+    document.getElementById("screen2").style.display = "none";
+    document.getElementById("heartScreen").style.display = "block";
+}
+
+function noClicked() {
+    alert("Wrong answer 😌 Try again!");
+    document.getElementById("screen2").style.display = "block";
+}
+</script>
+
+</body>
+</html>
